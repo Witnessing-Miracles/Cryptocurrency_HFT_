@@ -18,7 +18,7 @@ size_t append_to_string(char* ptr, size_t size, size_t nmemb, void* userdata) {
 
 int main() {
     const std::string url =
-        "https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=5";
+        "https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=BTC-USD&limit=5";
 
     CURL* curl = curl_easy_init();
     if (!curl) {
@@ -29,6 +29,7 @@ int main() {
     std::string response;
 
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+    curl_easy_setopt(curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, append_to_string);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
     curl_easy_setopt(curl, CURLOPT_USERAGENT, "hft-tutorial/0.1");
